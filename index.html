@@ -58,7 +58,8 @@ html,body{margin:0;padding:0}
 .ticker:hover .ticker-track{animation-duration:4s}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .wrap{max-width:1140px;margin:0 auto;padding:34px 22px 70px;position:relative;z-index:1}
-.hero{display:flex;align-items:center;gap:34px;margin-bottom:30px;position:relative}
+.hero{display:flex;align-items:center;gap:34px;margin-bottom:30px;position:relative;animation:herofloat 6s ease-in-out infinite}
+@keyframes herofloat{50%{translate:0 -8px}}
 .aura{
   position:absolute;left:-40px;top:-40px;width:290px;height:290px;border-radius:50%;
   background:conic-gradient(from 0deg,var(--yellow),var(--pink),var(--blue),var(--yellow));
@@ -68,6 +69,10 @@ html,body{margin:0;padding:0}
 .ring{
   position:absolute;left:-30px;top:-30px;width:250px;height:250px;border-radius:50%;
   border:3px dashed var(--pink);animation:ringrot 14s linear infinite reverse;z-index:2;
+}
+.ring2{
+  position:absolute;left:-14px;top:-14px;width:218px;height:218px;border-radius:50%;
+  border:2px dotted var(--blue);animation:ringrot 9s linear infinite;z-index:2;
 }
 .vinyl{
   width:190px;height:190px;flex:0 0 auto;border-radius:50%;
@@ -124,11 +129,482 @@ h1.name:hover{animation:shake .5s infinite}
   position:relative;overflow:hidden;
   transition:transform .12s,box-shadow .2s;
   opacity:0;transform:translateY(26px);
-  animation:cardfloat 5s ease-in-out infinite;
+  animation:cardfloat 5s ease-in-out infinite, borderpulse 4s ease-in-out infinite;
 }
 .card.in{opacity:1;transform:none}
 .card:nth-child(2n){animation-delay:.7s}
 .card:hover{box-shadow:14px 14px 0 var(--pink)}
 @keyframes cardfloat{50%{translate:0 -6px}}
+@keyframes borderpulse{0%,100%{border-color:var(--blue)}50%{border-color:var(--pink)}}
 .card::after{
-  content:'';position:absolute;inset:0;border-radius:24px;
+  content:'';position:absolute;inset:0;border-radius:24px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%);
+  background-size:260% 100%;animation:sheen 5.5s linear infinite;
+}
+@keyframes sheen{0%{background-position:160% 0}100%{background-position:-90% 0}}
+h2{
+  display:inline-block;font-size:17px;margin:0 0 14px;background:var(--yellow);
+  border:3px solid var(--ink);border-radius:999px;padding:4px 16px;
+  letter-spacing:1px;animation:wiggle2 3.5s ease-in-out infinite;position:relative;z-index:1;
+}
+@keyframes wiggle2{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+p{line-height:1.75;margin:0 0 12px;position:relative;z-index:1}
+.info ul{margin:0;padding:0}
+.info li{
+  list-style:none;display:flex;justify-content:space-between;
+  padding:9px 0;border-bottom:2px dotted #ffd75e;font-size:14px;transition:.15s;
+}
+.info li:hover{background:#FFF8D6;padding-left:8px}
+.info b{color:var(--blue)}
+.btn{
+  display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:bold;
+  color:var(--blue);background:#fff;border:3px solid var(--blue);border-radius:14px;
+  padding:12px 14px;margin-bottom:11px;box-shadow:4px 4px 0 var(--yellow-deep);
+  transition:.14s;position:relative;z-index:1;
+}
+.btn:hover{transform:translate(-3px,-3px) rotate(-1.5deg) scale(1.02);box-shadow:9px 9px 0 var(--pink)}
+.btn.disc{background:var(--blue);color:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--pink);animation:pulsebtn 2.2s infinite}
+@keyframes pulsebtn{50%{box-shadow:0 0 0 8px rgba(255,156,192,.45)}}
+.count{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;position:relative;z-index:1}
+.cell{background:var(--yellow-soft);border:3px solid var(--ink);border-radius:16px;padding:14px 4px;transition:.2s}
+.cell:hover{background:var(--yellow);transform:rotate(-2deg) scale(1.05)}
+.cell b{display:block;font-size:34px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.cell span{font-size:9px;letter-spacing:1.5px;font-weight:bold;color:#7d6d00}
+.cell.flash b{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.3);color:var(--pink)}100%{transform:scale(1)}}
+.clockrow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+#clock{font-size:38px;font-weight:bold;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:2px;animation:tick 1s steps(2) infinite}
+@keyframes tick{50%{opacity:.82}}
+.dot{width:12px;height:12px;border-radius:50%;background:#22c55e;display:inline-block;animation:blink 1.1s infinite}
+@keyframes blink{50%{opacity:.1;transform:scale(.7)}}
+.sub{font-size:12px;color:#8a7a00;position:relative;z-index:1}
+.tags{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:1}
+.tags span{
+  background:var(--yellow-soft);border:2px solid var(--yellow-deep);border-radius:999px;
+  padding:6px 13px;font-size:13px;font-weight:bold;transition:.15s;
+  animation:jig 4s ease-in-out infinite;
+}
+.tags span:nth-child(3n){animation-delay:.5s}
+.tags span:nth-child(3n+1){animation-delay:1s}
+.tags span:hover{background:var(--yellow);transform:rotate(-4deg) scale(1.12);animation:shake .4s infinite}
+@keyframes jig{50%{transform:translateY(-4px)}}
+.game{
+  display:block;text-decoration:none;color:var(--ink);position:relative;z-index:1;
+  background:var(--yellow-soft);border-left:6px solid var(--yellow-deep);
+  border-radius:12px;padding:12px 14px;margin-bottom:10px;transition:.16s;
+}
+.game:hover{transform:translateX(7px);border-left-color:var(--pink);background:var(--yellow)}
+.gtop{display:flex;justify-content:space-between;align-items:center;font-weight:bold;gap:10px}
+.gtop span{font-size:11px;color:#8a7a00}
+.gdesc{display:block;font-size:12.5px;line-height:1.5;color:#6d5f00;margin-top:5px}
+.fav{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:1}
+.fav span{
+  background:#fff;border:2px dashed var(--pink);border-radius:12px;
+  padding:8px 12px;font-size:13px;font-weight:bold;transition:.15s;
+}
+.fav span:hover{transform:rotate(-3deg) scale(1.06);border-style:solid}
+.eq{display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:6px;position:relative;z-index:1}
+.eq i{flex:1;background:linear-gradient(var(--yellow-deep),var(--pink));border-radius:4px;animation:eqb .9s ease-in-out infinite alternate}
+.eq i:nth-child(1){animation-duration:.7s}.eq i:nth-child(2){animation-duration:1.1s}
+.eq i:nth-child(3){animation-duration:.55s}.eq i:nth-child(4){animation-duration:1.3s}
+.eq i:nth-child(5){animation-duration:.8s}.eq i:nth-child(6){animation-duration:1s}
+.eq i:nth-child(7){animation-duration:.65s}.eq i:nth-child(8){animation-duration:1.2s}
+@keyframes eqb{from{height:12%}to{height:100%}}
+#typed{border-right:3px solid var(--blue);animation:caret .7s step-end infinite}
+@keyframes caret{50%{border-color:transparent}}
+#quote{font-style:italic;font-size:15px;min-height:52px;transition:opacity .4s}
+.reacts{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
+.reacts button{
+  font-size:22px;background:#fff;border:3px solid var(--blue);border-radius:14px;
+  padding:6px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--yellow-deep);transition:.12s;
+}
+.reacts button:hover{transform:translate(-2px,-2px) scale(1.08);box-shadow:6px 6px 0 var(--pink)}
+.reacts button:active{transform:scale(.9)}
+.bday{
+  display:none;background:var(--pink);border:4px solid var(--ink);border-radius:20px;
+  padding:14px;text-align:center;font-weight:bold;margin-bottom:22px;animation:pulseb 1.1s infinite;
+}
+@keyframes pulseb{50%{transform:scale(1.03) rotate(-.6deg)}}
+footer{text-align:center;font-size:13px;color:#7d6d00;margin-top:10px;animation:jig 4s ease-in-out infinite}
+.spark{position:absolute;pointer-events:none;font-size:15px;z-index:99;animation:sparkfade .8s ease-out forwards}
+@keyframes sparkfade{to{transform:translateY(-30px) scale(.2) rotate(120deg);opacity:0}}
+.confetti{position:fixed;width:9px;height:14px;z-index:98;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.buddy{position:fixed;font-size:30px;pointer-events:none;z-index:97;transition:transform .18s ease-out;animation:buddyb 1.4s ease-in-out infinite}
+@keyframes buddyb{50%{scale:1.16}}
+.ripple{position:fixed;border:3px solid var(--blue);border-radius:50%;pointer-events:none;z-index:96;animation:rip .6s ease-out forwards}
+@keyframes rip{from{width:0;height:0;opacity:1}to{width:120px;height:120px;opacity:0;margin:-60px 0 0 -60px}}
+.star{position:absolute;color:#fff;pointer-events:none;font-size:12px;animation:tw 2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.emote{position:fixed;font-size:24px;pointer-events:none;z-index:95;animation:emrain linear forwards}
+@keyframes emrain{to{transform:translateY(105vh) rotate(400deg);opacity:.2}}
+@media(max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .hero{flex-direction:column;text-align:center}
+  h1.name{font-size:58px}
+  .aura{left:50%;margin-left:-145px}
+  .ring{left:50%;margin-left:-125px}
+  .ring2{left:50%;margin-left:-109px}
+  .count{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="site">
+
+  <div class="floaties">
+    <span>&#127820;</span><span>&#10022;</span><span>&#127911;</span><span>&#127820;</span>
+    <span>&#9733;</span><span>&#9834;</span><span>&#127820;</span><span>&#10022;</span>
+    <span>&#127926;</span><span>&#10023;</span>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>&#9733; KAGAMINE LEN'S #1 GLAZER</span><span>02</span><span>YELLOW SUPREMACY</span><span>HE/HIM</span><span>&#9733;</span>
+      <span>KAGAMINE LEN'S #1 GLAZER</span><span>02</span><span>YELLOW SUPREMACY</span><span>HE/HIM</span><span>&#9733;</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <div class="bday">&#127881; IT'S MY BIRTHDAY TODAY &#127881;</div>
+
+    <header class="hero">
+      <div class="aura"></div>
+      <div class="vinyl">
+        <div class="ring"></div>
+        <div class="ring2"></div>
+        <div class="vinyl-inner"><img src="len.jpg" alt="my pfp"></div>
+      </div>
+      <div class="hero-text">
+        <div class="row"><span class="pron">he/him</span><span class="age" id="agepill">15</span></div>
+        <h1 class="name" data-t="renn">renn</h1>
+        <p class="tag">kagamine len's #1 glazer &middot; anime lover &middot; yellow maximalist</p>
+      </div>
+    </header>
+
+    <div class="grid">
+
+      <div>
+        <div class="card info">
+          <h2>info</h2>
+          <ul>
+            <li><span>pronouns</span><b>he/him</b></li>
+            <li><span>age</span><b id="age">15</b></li>
+            <li><span>birthday</span><b>May 7</b></li>
+            <li><span>oshi</span><b>Kagamine Len 02</b></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2>find me</h2>
+          <a class="btn disc" href="https://dcd.gg/moonlit-ribbon" target="_blank" rel="noopener">&#9834; moonlit ribbon server</a>
+          <a class="btn" href="https://open.spotify.com/user/3142ktelnpztusstwr6ef4jharmy?si=5cea290e71b749a6" target="_blank" rel="noopener">&#127911; spotify</a>
+          <a class="btn" href="#">&#9993; discord: kagaminerenn</a>
+        </div>
+        <div class="card">
+          <h2>now playing</h2>
+          <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="sub" style="margin:10px 0 0">always on</p>
+        </div>
+        <div class="card">
+          <h2>react</h2>
+          <div class="reacts">
+            <button data-e="&#127820;">&#127820;</button>
+            <button data-e="&#128155;">&#128155;</button>
+            <button data-e="&#127925;">&#127925;</button>
+            <button data-e="&#11088;">&#11088;</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>birthday countdown</h2>
+          <div class="count">
+            <div class="cell"><b id="mo">--</b><span>MO</span></div>
+            <div class="cell"><b id="d">--</b><span>DAYS</span></div>
+            <div class="cell"><b id="h">--</b><span>HRS</span></div>
+            <div class="cell"><b id="m">--</b><span>MIN</span></div>
+            <div class="cell"><b id="s">--</b><span>SEC</span></div>
+          </div>
+          <p class="sub" style="margin-top:12px">counting to <b id="target">—</b> &middot; my local time</p>
+        </div>
+
+        <div class="card">
+          <h2>live clock</h2>
+          <div class="clockrow">
+            <span id="clock">--:--:--</span>
+            <span class="sub"><span class="dot"></span> my local time</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>about me</h2>
+          <p id="typed"></p>
+        </div>
+
+        <div class="card">
+          <h2>favourites</h2>
+          <div class="fav">
+            <span>&#127820; bananas</span>
+            <span>&#127843; macho sushi</span>
+            <span>&#127774; yellow</span>
+            <span>&#127925; vocaloid</span>
+            <span>&#9999; drawing</span>
+            <span>&#9834; 3am playlists</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>interests</h2>
+          <div class="tags">
+            <span>Kagamine Len</span><span>Vocaloid</span><span>anime</span><span>manga</span>
+            <span>drawing</span><span>listening to music</span><span>rhythm games</span>
+            <span>bananas</span><span>yellow</span><span>late night playlists</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>games</h2>
+          <a class="game" href="https://www.swordofjustice.com/" target="_blank" rel="noopener">
+            <div class="gtop"><b>&#9876; Sword of Justice</b><span>#1 fav</span></div>
+            <span class="gdesc">action slashing roguelike. grind, fight, repeat. my number one, easily.</span>
+          </a>
+          <a class="game" href="https://www.minecraft.net/en-us" target="_blank" rel="noopener">
+            <div class="gtop"><b>&#9632; Minecraft</b><span>#2 fav</span></div>
+            <span class="gdesc">build, mine, survive. infinite world, endless projects, always a new idea.</span>
+          </a>
+        </div>
+
+        <div class="card">
+          <h2>a quote</h2>
+          <p id="quote">...</p>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>made by renn &middot; hosted free on github pages &middot; powered by too much yellow</footer>
+
+  </div>
+</div>
+
+<script>
+(function(){
+  var BIRTH_YEAR = 2011;
+  var OFS = 330 * 60000;
+
+  function shifted(){ return Date.now() + OFS; }
+  function targetFor(y){ return Date.UTC(y, 4, 7, 0, 0, 0); }
+
+  var ty = new Date(shifted()).getUTCFullYear();
+  var T = targetFor(ty);
+  if (shifted() >= T){ ty++; T = targetFor(ty); }
+
+  function currentAge(){
+    var d = new Date(shifted());
+    var a = d.getUTCFullYear() - BIRTH_YEAR;
+    if (shifted() < targetFor(d.getUTCFullYear())) a--;
+    return a;
+  }
+  document.getElementById('age').textContent = currentAge();
+  document.getElementById('agepill').textContent = currentAge();
+
+  function showTarget(){
+    var t = new Date(T);
+    document.getElementById('target').textContent =
+      t.toLocaleDateString('en-GB', {
+        weekday:'short', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'
+      });
+  }
+  showTarget();
+
+  var prev = {};
+  function tick(){
+    var s = shifted();
+    if (s >= T){ ty++; T = targetFor(ty); showTarget(); }
+
+    var n = new Date(s);
+    var months = (ty - n.getUTCFullYear()) * 12 + (4 - n.getUTCMonth());
+    if (7 < n.getUTCDate()) months--;
+    if (months < 0) months = 0;
+
+    var base = new Date(s);
+    base.setUTCMonth(base.getUTCMonth() + months);
+    var rem = Math.max(0, T - base.getTime());
+
+    var v = {
+      mo: months,
+      d: Math.floor(rem / 864e5),
+      h: Math.floor(rem / 36e5) % 24,
+      m: Math.floor(rem / 6e4) % 60,
+      s: Math.floor(rem / 1e3) % 60
+    };
+    ['mo','d','h','m','s'].forEach(function(k){
+      var el = document.getElementById(k);
+      var val = String(v[k]).padStart(2,'0');
+      if (prev[k] !== val){
+        el.textContent = val;
+        var c = el.parentNode;
+        c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+        prev[k] = val;
+      }
+    });
+  }
+  tick(); setInterval(tick, 1000);
+
+  function clk(){
+    document.getElementById('clock').textContent =
+      new Date().toLocaleTimeString('en-GB', { timeZone:'Asia/Colombo', hour12:false });
+  }
+  clk(); setInterval(clk, 1000);
+
+  var msg = "im renn, 15, he/him. kagamine len's #1 glazer and i will not be normal about it. yellow is a personality, bananas are a food group, macho sushi is elite. anime, manga, drawing, music at 3am, minecraft builds and sword fights. i draw, i sing badly, i hoard playlists. be nice and we'll get along. ";
+  var i = 0;
+  (function type(){
+    if (i <= msg.length){
+      document.getElementById('typed').textContent = msg.slice(0, i++);
+      setTimeout(type, 22);
+    }
+  })();
+
+  var qs = [
+    "yellow is a lifestyle, not a colour.",
+    "02 forever.",
+    "banana count: yes.",
+    "if it's not loud, it's not me.",
+    "3am playlists hit different."
+  ];
+  var qi = 0;
+  document.getElementById('quote').textContent = qs[0];
+  setInterval(function(){
+    var q = document.getElementById('quote');
+    q.style.opacity = 0;
+    setTimeout(function(){
+      qi = (qi + 1) % qs.length;
+      q.textContent = qs[qi];
+      q.style.opacity = 1;
+    }, 400);
+  }, 4000);
+
+  var cd = new Date().toLocaleDateString('en-CA', { timeZone:'Asia/Colombo' });
+  if (cd.slice(5) === '05-07') document.querySelector('.bday').style.display = 'block';
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: .08 });
+  document.querySelectorAll('.card').forEach(function(c){ io.observe(c); });
+  setTimeout(function(){
+    document.querySelectorAll('.card').forEach(function(c){ c.classList.add('in'); });
+  }, 250);
+
+  window.addEventListener('scroll', function(){
+    var h = document.body.scrollHeight - window.innerHeight;
+    document.getElementById('prog').style.width = (window.scrollY / (h || 1) * 100) + '%';
+  });
+
+  var bud = document.createElement('div');
+  bud.className = 'buddy';
+  bud.textContent = '\u{1F34C}';
+  bud.style.left = '-99px';
+  document.body.appendChild(bud);
+
+  document.addEventListener('mousemove', function(e){
+    bud.style.transform = 'translate(' + (e.clientX + 14) + 'px,' + (e.clientY + 10) + 'px)';
+    if (Math.random() > .45){
+      var p = document.createElement('div');
+      p.className = 'spark';
+      p.textContent = ['\u2726','\u2727','\u2605','\u2665'][Math.floor(Math.random()*4)];
+      p.style.left = e.clientX + 'px';
+      p.style.top  = e.clientY + 'px';
+      p.style.color = Math.random() > .5 ? '#1B4DE4' : '#EFC11A';
+      document.body.appendChild(p);
+      setTimeout(function(){ p.remove(); }, 800);
+    }
+  });
+
+  function pop(x, y, n){
+    for (var i = 0; i < n; i++){
+      var c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.position = 'fixed';
+      c.style.left = (x - 40 + Math.random()*80) + 'px';
+      c.style.top = y + 'px';
+      c.style.background = ['#FFE24A','#1B4DE4','#FF9CC0','#fff'][i % 4];
+      c.style.animationDuration = (1 + Math.random()*1.6) + 's';
+      document.body.appendChild(c);
+      setTimeout(function(){ c.remove(); }, 2800);
+    }
+  }
+
+  function rain(emoji, n, x, y){
+    for (var i = 0; i < n; i++){
+      var s = document.createElement('div');
+      s.className = 'emote';
+      s.textContent = emoji;
+      s.style.left = (x + Math.random()*80 - 40) + 'px';
+      s.style.top = y + 'px';
+      s.style.animationDuration = (1.4 + Math.random()*1.6) + 's';
+      document.body.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 3200);
+    }
+  }
+
+  document.querySelectorAll('.reacts button').forEach(function(b){
+    b.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var r = b.getBoundingClientRect();
+      rain(b.dataset.e, 16, r.left, r.top);
+    });
+  });
+
+  document.addEventListener('click', function(e){
+    var r = document.createElement('div');
+    r.className = 'ripple';
+    r.style.left = e.clientX + 'px';
+    r.style.top = e.clientY + 'px';
+    document.body.appendChild(r);
+    setTimeout(function(){ r.remove(); }, 620);
+    pop(e.clientX, e.clientY, 18);
+  });
+
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('mousemove', function(e){
+      var b = c.getBoundingClientRect();
+      var rx = ((e.clientY - b.top) / b.height - .5) * -9;
+      var ry = ((e.clientX - b.left) / b.width - .5) * 9;
+      c.style.transform = 'perspective(700px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-3px)';
+    });
+    c.addEventListener('mouseleave', function(){ c.style.transform = ''; });
+  });
+
+  document.querySelectorAll('.hero-text').forEach(function(h){
+    for (var i = 0; i < 6; i++){
+      var s = document.createElement('span');
+      s.className = 'star';
+      s.textContent = '\u2726';
+      s.style.left = (Math.random()*100) + '%';
+      s.style.top  = (Math.random()*100) + '%';
+      s.style.animationDelay = (Math.random()*2) + 's';
+      h.appendChild(s);
+    }
+  });
+
+  var emotes = ['\u{1F34C}','\u{1F49B}','\u2B50','\u{1F3B5}','\u{1F49B}'];
+  setInterval(function(){
+    rain(emotes[Math.floor(Math.random()*emotes.length)], 4, Math.random()*window.innerWidth, -20);
+  }, 5000);
+
+  setInterval(function(){
+    pop(Math.random()*window.innerWidth, 60, 8);
+  }, 9000);
+
+  setTimeout(function(){
+    pop(window.innerWidth/2, 120, 50);
+    rain('\u{1F34C}', 20, window.innerWidth/2, 80);
+  }, 700);
+})();
+</script>
+</body>
+</html>
