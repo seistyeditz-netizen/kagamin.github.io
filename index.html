@@ -1,1 +1,134 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>renn — 02 · kagamine len's #1 glazer</title>
+<style>
+:root{
+  --yellow:#FFE24A;--yellow-soft:#FFF8D6;--yellow-deep:#EFC11A;
+  --blue:#1B4DE4;--pink:#FF9CC0;--ink:#1F1F1F;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+.prog{position:fixed;top:0;left:0;height:6px;width:0;background:linear-gradient(90deg,var(--yellow),var(--pink),var(--blue));z-index:999;transition:width .1s}
+.site{
+  font-family:"Trebuchet MS",Verdana,Geneva,sans-serif;color:var(--ink);
+  background:#FFF3B8;position:relative;overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 12% 18%,#FFE24A 0,rgba(255,226,74,0) 42%),
+    radial-gradient(circle at 88% 8%,#FFD1E3 0,rgba(255,209,227,0) 38%),
+    radial-gradient(circle at 78% 92%,#CFE0FF 0,rgba(207,224,255,0) 40%),
+    linear-gradient(0deg,rgba(239,193,26,.28) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(239,193,26,.28) 1px,transparent 1px),
+    linear-gradient(0deg,rgba(239,193,26,.13) 3px,transparent 3px),
+    linear-gradient(90deg,rgba(239,193,26,.13) 3px,transparent 3px);
+  background-size:auto,auto,auto,20px 20px,20px 20px,100px 100px,100px 100px;
+  background-attachment:fixed;
+  animation:bgshift 14s ease-in-out infinite alternate, hue 26s linear infinite;
+}
+@keyframes bgshift{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0}
+  to{background-position:60px 30px,-40px 14px,26px -36px,60px 0,0 60px,0 0,0 0}
+}
+@keyframes hue{0%,100%{filter:hue-rotate(0)}50%{filter:hue-rotate(-14deg) saturate(1.12)}}
+.floaties{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floaties span{position:absolute;font-size:30px;opacity:.6;animation:drift linear infinite}
+.floaties span:nth-child(1){left:5%;animation-duration:12s}
+.floaties span:nth-child(2){left:17%;animation-duration:15s;animation-delay:1s}
+.floaties span:nth-child(3){left:29%;animation-duration:11s;animation-delay:4s}
+.floaties span:nth-child(4){left:41%;animation-duration:17s;animation-delay:2s}
+.floaties span:nth-child(5){left:53%;animation-duration:13s;animation-delay:6s}
+.floaties span:nth-child(6){left:64%;animation-duration:16s;animation-delay:3s}
+.floaties span:nth-child(7){left:76%;animation-duration:12s;animation-delay:7s}
+.floaties span:nth-child(8){left:88%;animation-duration:18s;animation-delay:5s}
+.floaties span:nth-child(9){left:96%;animation-duration:14s;animation-delay:9s}
+.floaties span:nth-child(10){left:34%;animation-duration:19s;animation-delay:10s}
+@keyframes drift{
+  0%{transform:translateY(115%) rotate(0)}
+  100%{transform:translateY(-125%) rotate(400deg)}
+}
+.ticker{
+  background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;
+  padding:9px 0;font-weight:bold;letter-spacing:3px;font-size:13px;
+  position:relative;z-index:2;
+}
+.ticker-track{display:inline-block;animation:slide 14s linear infinite}
+.ticker-track span{margin:0 26px}
+.ticker:hover .ticker-track{animation-duration:4s}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.wrap{max-width:1140px;margin:0 auto;padding:34px 22px 70px;position:relative;z-index:1}
+.hero{display:flex;align-items:center;gap:34px;margin-bottom:30px;position:relative}
+.aura{
+  position:absolute;left:-40px;top:-40px;width:290px;height:290px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--yellow),var(--pink),var(--blue),var(--yellow));
+  filter:blur(30px);opacity:.75;animation:ringrot 8s linear infinite;z-index:0;
+}
+@keyframes ringrot{to{transform:rotate(360deg)}}
+.ring{
+  position:absolute;left:-30px;top:-30px;width:250px;height:250px;border-radius:50%;
+  border:3px dashed var(--pink);animation:ringrot 14s linear infinite reverse;z-index:2;
+}
+.vinyl{
+  width:190px;height:190px;flex:0 0 auto;border-radius:50%;
+  background:repeating-radial-gradient(circle,#1a1a1a 0 3px,#2c2c2c 3px 6px);
+  display:grid;place-items:center;position:relative;
+  box-shadow:0 0 0 6px #fff,0 0 0 11px var(--yellow-deep),0 14px 26px rgba(0,0,0,.25);
+  animation:spin 4s linear infinite;z-index:1;transition:.3s;
+}
+.vinyl:hover{animation-duration:.9s;box-shadow:0 0 0 6px #fff,0 0 0 14px var(--pink),0 0 40px var(--pink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl-inner{
+  width:120px;height:120px;border-radius:50%;border:5px solid var(--yellow);
+  overflow:hidden;display:grid;place-items:center;
+  background:repeating-linear-gradient(45deg,#FFF3B0,#FFF3B0 8px,#FFE97A,#FFE97A 16px);
+  font-weight:bold;color:var(--blue);font-size:12px;letter-spacing:1px;
+  animation:spin 4s linear infinite reverse;
+}
+.vinyl-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-text{position:relative;z-index:3}
+.hero-text .row{display:flex;gap:10px;margin-bottom:6px}
+.pron,.age{
+  background:#fff;border:3px solid var(--blue);border-radius:999px;
+  padding:3px 14px;font-size:13px;font-weight:bold;color:var(--blue);
+  animation:pop2 3s ease-in-out infinite;
+}
+.age{background:var(--pink);border-color:var(--ink);color:var(--ink);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes pop2{50%{transform:scale(1.08)}}
+h1.name{
+  font-size:88px;margin:0;line-height:.95;letter-spacing:3px;color:#fff;
+  cursor:pointer;position:relative;
+  text-shadow:
+    4px 0 var(--blue),-4px 0 var(--blue),0 4px var(--blue),0 -4px var(--blue),
+    4px 4px var(--blue),-4px -4px var(--blue),4px -4px var(--blue),-4px 4px var(--blue),
+    9px 10px 0 var(--pink);
+  animation:wiggle 2.4s ease-in-out infinite, glowp 3s ease-in-out infinite;
+}
+h1.name::before,h1.name::after{
+  content:attr(data-t);position:absolute;left:0;top:0;width:100%;opacity:0;
+}
+h1.name::before{color:var(--pink);animation:gl1 4s infinite}
+h1.name::after{color:var(--blue);animation:gl2 4s infinite}
+@keyframes gl1{0%,90%,100%{opacity:0;transform:translate(0,0)}92%{opacity:1;transform:translate(-6px,2px)}96%{opacity:1;transform:translate(5px,-3px)}}
+@keyframes gl2{0%,90%,100%{opacity:0;transform:translate(0,0)}93%{opacity:1;transform:translate(6px,-2px)}97%{opacity:1;transform:translate(-5px,3px)}}
+h1.name:hover{animation:shake .5s infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes glowp{50%{filter:drop-shadow(0 0 22px rgba(255,156,192,.95))}}
+@keyframes shake{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-4px,2px) rotate(-2deg)}75%{transform:translate(4px,-2px) rotate(2deg)}}
+.tag{margin:12px 0 0;font-weight:bold;color:#7d6d00;font-size:16px}
+.grid{display:grid;grid-template-columns:330px 1fr;gap:22px;align-items:start}
+.card{
+  background:#fff;border:4px solid var(--blue);border-radius:24px;
+  box-shadow:8px 8px 0 rgba(27,77,228,.22);padding:20px;margin-bottom:22px;
+  position:relative;overflow:hidden;
+  transition:transform .12s,box-shadow .2s;
+  opacity:0;transform:translateY(26px);
+  animation:cardfloat 5s ease-in-out infinite;
+}
+.card.in{opacity:1;transform:none}
+.card:nth-child(2n){animation-delay:.7s}
+.card:hover{box-shadow:14px 14px 0 var(--pink)}
+@keyframes cardfloat{50%{translate:0 -6px}}
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:24px;
